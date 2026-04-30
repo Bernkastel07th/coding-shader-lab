@@ -1,0 +1,77 @@
+# coding-shader-lab
+
+Three.js + Vite + TypeScript で GLSL / WebGL / Three.js を学ぶための小さな shader 実験環境です。
+
+## 目的
+
+- fragment shader と vertex shader の挙動を小さく試す
+- Three.js から shader を差し替えて表示する流れを学ぶ
+- lesson ごとに 1 テーマずつ増やしていく
+
+過度な抽象化は避け、shader を読み書きしやすい構成を優先しています。
+
+## セットアップ
+
+```bash
+pnpm install
+pnpm dev
+```
+
+本番ビルド確認:
+
+```bash
+pnpm build
+pnpm preview
+```
+
+## 現在の構成
+
+```text
+src/
+  lib/
+    createShaderScene.ts
+  lessons/
+    lesson01.ts
+    types.ts
+  shaders/
+    radial-wave.frag
+    radial-wave.vert
+  main.ts
+  style.css
+```
+
+- `src/main.ts`
+  lesson 一覧と表示切り替えを担当します。
+- `src/lib/createShaderScene.ts`
+  Three.js の共通初期化をまとめています。
+- `src/lessons/`
+  各ページごとの lesson 定義を置きます。
+- `src/shaders/`
+  shader 本体を置きます。
+
+## Lesson の増やし方
+
+1. `src/shaders/` に新しい `.vert` / `.frag` を追加する
+2. `src/lessons/lesson02.ts` のような lesson 定義を追加する
+3. `src/main.ts` の `lessons` 配列に追加する
+
+例:
+
+```ts
+import exampleFragmentShader from '../shaders/example.frag?raw';
+import exampleVertexShader from '../shaders/example.vert?raw';
+import type { ShaderLesson } from './types';
+
+export const lesson02: ShaderLesson = {
+  id: 'lesson02',
+  title: 'Lesson 02: Example',
+  vertexShader: exampleVertexShader,
+  fragmentShader: exampleFragmentShader,
+};
+```
+
+## 方針
+
+- lesson ごとに責務を小さく分ける
+- まずは fragment shader 中心で学ぶ
+- 共通化は必要になってから最小限だけ行う
