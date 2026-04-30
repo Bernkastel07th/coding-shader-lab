@@ -75,3 +75,8 @@ export const lesson02: ShaderLesson = {
 - lesson ごとに責務を小さく分ける
 - まずは fragment shader 中心で学ぶ
 - 共通化は必要になってから最小限だけ行う
+
+## Docs
+
+- [GLSL Basics](./docs/glsl-basics.md)
+  `.vert` と `.frag` の役割を初心者向けにまとめたメモ
