@@ -1,0 +1,9 @@
+import type { IUniform } from 'three';
+
+export type ShaderLesson = {
+  id: string;
+  title: string;
+  vertexShader: string;
+  fragmentShader: string;
+  uniforms?: Record<string, IUniform>;
+};
