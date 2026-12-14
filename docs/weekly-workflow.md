@@ -4,7 +4,7 @@
 
 - 毎週日曜08:00（Asia/Tokyo）のChatGPT定期タスクで演習を追加する。
 - シェーダーサンプルは `src/examples/`、週次レッスンは `src/lessons/` で管理する。
-- 各回は `src/lessons/NN/` に配置し、[README テンプレート](./lesson-readme-template.md) に沿って自力実装用の課題と確認条件を書く。
+- 新しい回はリポジトリ直下で `pnpm lesson:new 09 "テーマ名"` のように生成する。[README テンプレート](./lesson-readme-template.md) に沿って、GLSL の編集だけで取り組める課題と確認条件を書く。
 - 既存ファイル、依存バージョン、pnpm-lock.yamlを維持する。
 - READMEのロードマップを更新し、検証結果とコミットURLを通知する。
 - 接続や書込みに失敗した場合は未保存と報告し、完了扱いにしない。

@@ -1,6 +1,10 @@
 import MarkdownIt from 'markdown-it';
 import type { ShaderSceneOptions } from '../lib/shaderSceneOptions';
 
+export type LessonPreview = ShaderSceneOptions & {
+  label?: string;
+};
+
 const markdown = new MarkdownIt({ html: false });
 const documents = import.meta.glob<string>('./*/README.md', {
   eager: true,
@@ -13,7 +17,7 @@ const sourceUrls = import.meta.glob<string>(['./*/*.js', './*/*.glsl'], {
   query: '?url&no-inline',
 });
 
-const previews = import.meta.glob<ShaderSceneOptions>('./*/preview.ts', {
+const previews = import.meta.glob<LessonPreview>('./*/preview.ts', {
   eager: true,
   import: 'default',
 });
@@ -21,12 +25,15 @@ const previews = import.meta.glob<ShaderSceneOptions>('./*/preview.ts', {
 export const lessons = Object.keys(documents).sort().map((path) => {
   const [, id] = path.split('/');
   const [heading] = documents[path].split('\n', 1);
+  const title = heading.replace(/^#\s+/, '');
+  const preview = previews[`./${id}/preview.ts`];
   return {
     id,
-    title: heading.replace(/^#\s+/, ''),
+    title,
     hasDemo: id === '08',
     document: documents[path],
-    preview: previews[`./${id}/preview.ts`],
+    preview,
+    previewLabel: preview?.label ?? title.replace(/^週次演習 #[0-9]{2}[：:]\s*/, ''),
   };
 });
 

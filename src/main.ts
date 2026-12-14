@@ -57,7 +57,7 @@ function createLessonList(showShaders: boolean) {
     if (showShaders && lesson.preview) {
       const children = document.createElement('ul');
       const child = document.createElement('li');
-      child.append(createLink(`${href}/shader`, 'シェーダー'));
+      child.append(createLink(`${href}/shader`, lesson.previewLabel));
       children.append(child);
       row.append(children);
     }

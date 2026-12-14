@@ -13,49 +13,38 @@ pnpm dev
 
 Vite が表示する Local URL（通常は `http://localhost:5173/`）をブラウザで開きます。
 
-- **Lessons** では、左のサイドバーから回を選ぶと、右側にその回の README が表示されます。自作シェーダーを登録した回には「シェーダー」の子リンクが表示されます。
+- **Lessons** では、左のサイドバーから回を選ぶと、右側にその回の README が表示されます。各回の下に「立方体の回転」など、課題にちなんだプレビューリンクが表示されます。
 - **Examples** では、既存の Radial Wave、Mouse Ripple、3D Box を右側の描画領域で確認できます。
 
 ## レッスンの実装手順
 
-1. [週次演習ロードマップ](#週次演習ロードマップ)から回を選び、「課題」と「動作確認」を読んで完成条件を確かめます。
-2. `src/lessons/NN/` に自分の実装を作ります。`NN` は `01` や `07` のような2桁の回番号です。
-3. 下の手順で実装を開き、各回のチェック項目を確認します。詰まったときは「ヒント・つまずきやすい点」を参照します。
+1. [週次演習ロードマップ](#週次演習ロードマップ)または Lessons のサイドバーから回を選び、「課題」と「動作確認」を読みます。
+2. 対象回の下にある課題名のリンクを開きます。最初は単色のひな形が表示されます。
+3. `src/lessons/NN/vertex.vert` と `fragment.frag` を編集して保存します。開発サーバーで同じ画面に変更が反映されます。
+4. README のチェック項目に沿って動作を確認します。回名を選ぶと解説に戻ります。
 
-### #01〜#06 の Three.js ページを実行する
+`NN` は `01` や `07` のような2桁の回番号です。表示の登録、カメラ、描画ループは設定済みです。各回に必要なメッシュや入力は README に記載しています。#08 も編集対象は `vertex.vert` と `fragment.frag` です。
 
-1. 対象回のフォルダに自作の `index.html` と、そのページから読み込む JavaScript または TypeScript のモジュールを作ります。
-2. `index.html` から `<script type="module" src="./practice.ts"></script>` のように、実際のファイル名でモジュールを読み込みます。Three.js のシーンや描画処理はモジュール側に実装します。
-3. 開発サーバーの `/src/lessons/NN/index.html` を開いて確認します。たとえば #01 なら `http://localhost:5173/src/lessons/01/index.html` です。
-
-Lessons の回名からは課題の解説を読み、自作ページは手順3の URL で開きます。
-
-### レッスンで自作のシェーダーをプレビューする
-
-#07・#08 では、同じアプリの描画領域で自作シェーダーを確認できます。
-
-1. `src/lessons/NN/` に自分で書いた頂点・フラグメントシェーダーを置きます。#08 には参考用ファイルがあるため、自分の作業は別名で作ります。
-2. 同じフォルダに `preview.ts` を作り、下の例のように自作ファイルを登録します。ファイル名は実際に作成したものに合わせます。
-3. サイドバーから **対象回 → シェーダー** を選ぶと、右側に自作シェーダーが表示されます。URL は `/#/lessons/NN/shader` です。シェーダーを保存すると開発サーバーで変更が反映されます。
-
-```ts
-import vertexShader from './practice.vert?raw';
-import fragmentShader from './practice.frag?raw';
-import type { ShaderSceneOptions } from '../../lib/shaderSceneOptions';
-
-export default {
-  vertexShader,
-  fragmentShader,
-} satisfies ShaderSceneOptions;
-```
-
-| uniform | 値 |
+| 共通 uniform | 値 |
 |---|---|
 | `uTime` | 描画時刻（秒） |
+| `uDeltaTime` | 直前のフレームからの経過時間（秒）、初回は0 |
 | `uResolution` | 表示領域の幅と高さ（CSS ピクセル） |
 | `uMouse` | 表示領域左下を原点とするポインター座標（CSS ピクセル） |
 
-必要な uniform を GLSL 側で宣言します。独自の uniform は `preview.ts` の `uniforms` に `{ value: 初期値 }` の形で追加します。
+必要な uniform を GLSL 側で宣言します。
+
+## 新しいレッスンを追加する
+
+```bash
+pnpm lesson:new 09 "テーマ名"
+```
+
+空いている2桁の番号（`01`〜`99`）を指定します。題名は省略できます。コマンドは `src/lessons/09/` に README、`vertex.vert`、`fragment.frag`、登録用の `preview.ts` を作ります。既存番号を指定するとエラーになります。
+
+1. 生成された README に課題、到達目標、動作確認を記入します。
+2. 開発サーバーで **Lessons → #09 → テーマ名** を開きます。プレビューの登録は生成時に済んでいます。表示名を変える場合は任意で `preview.ts` の `label` を指定できます。
+3. この README のロードマップに新しい回のリンクを追加します。
 
 ## 本番ビルドの確認
 
@@ -64,20 +53,22 @@ pnpm build
 pnpm preview
 ```
 
-現行のビルド対象は Lessons・Examples を含むアプリと、#08 に収録済みの参考デモです。#01〜#06 の自作ページは開発サーバーで確認します。
+Lessons・Examples のアプリと #08 の収録済み参考デモが生成されます。新しいレッスンを生成してからビルドすると、そのレッスンも Lessons から開けます。
 
 ## 現在の構成
 
 ```text
 src/
   lessons/
-    NN/README.md         # 各回の自力実装課題
+    NN/                  # README、頂点・フラグメントシェーダー、登録設定
     catalog.ts           # 課題と任意の preview.ts の読み込み
   examples/              # Examples の3件の定義
   shaders/               # Examples のシェーダー
   lib/                   # 共通の描画処理と設定型
   main.ts                # サイドバー、画面切り替え、ハッシュURL
   style.css
+scripts/
+  new-lesson.mjs         # 新しい回とひな形を生成
 docs/
   lesson-readme-template.md
   weekly-workflow.md
@@ -88,17 +79,17 @@ Examples を追加するときは、`src/shaders/` に `.vert` と `.frag` を�
 
 ## 週次演習ロードマップ
 
-新しい回を作るときは [README テンプレート](./docs/lesson-readme-template.md) を使います。
+各回は [README テンプレート](./docs/lesson-readme-template.md) に沿った自力実装課題です。
 
-| 回 | テーマ | 確認方法 |
-|---|---|---|
-| [#01](./src/lessons/01/README.md) | Scene・Camera・Renderer | 自作の Three.js ページ |
-| [#02](./src/lessons/02/README.md) | アニメーション | 自作の Three.js ページ |
-| [#03](./src/lessons/03/README.md) | Timer / Delta Time | 自作の Three.js ページ |
-| [#04](./src/lessons/04/README.md) | ライティングと法線ベクトル | 自作の Three.js ページ |
-| [#05](./src/lessons/05/README.md) | テクスチャマッピングとUV座標 | 自作の Three.js ページ |
-| [#06](./src/lessons/06/README.md) | BufferGeometryと頂点属性 | 自作の Three.js ページ |
-| [#07](./src/lessons/07/README.md) | ShaderMaterialとGLSL入門 | Lessons のシェーダープレビュー |
-| [#08](./src/lessons/08/README.md) | プロシージャルパターンとGLSL関数 | Lessons のシェーダープレビュー |
+| 回 | テーマ |
+|---|---|
+| [#01](./src/lessons/01/README.md) | Scene・Camera・Renderer |
+| [#02](./src/lessons/02/README.md) | アニメーション |
+| [#03](./src/lessons/03/README.md) | Timer / Delta Time |
+| [#04](./src/lessons/04/README.md) | ライティングと法線ベクトル |
+| [#05](./src/lessons/05/README.md) | テクスチャマッピングとUV座標 |
+| [#06](./src/lessons/06/README.md) | BufferGeometryと頂点属性 |
+| [#07](./src/lessons/07/README.md) | ShaderMaterialとGLSL入門 |
+| [#08](./src/lessons/08/README.md) | プロシージャルパターンとGLSL関数 |
 
 配信原文の収録状況と次回の追加方法は [週次演習の管理ルール](./docs/weekly-workflow.md)、頂点・フラグメントシェーダーの基本は [GLSL Basics](./docs/glsl-basics.md) を参照してください。

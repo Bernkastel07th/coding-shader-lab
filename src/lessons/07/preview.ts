@@ -1,0 +1,9 @@
+import vertexShader from './vertex.vert?raw';
+import fragmentShader from './fragment.frag?raw';
+import type { LessonPreview } from '../catalog';
+
+export default {
+  label: 'グラデーション',
+  vertexShader,
+  fragmentShader,
+} satisfies LessonPreview;
