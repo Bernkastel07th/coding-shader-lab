@@ -109,17 +109,17 @@ export default {
 
 ## 週次演習ロードマップ
 
-アプリの Lessons から週次レッスンを読めます。教材は `src/lessons/` に回ごとに収録しています。
+アプリの Lessons から各テーマの自力実装課題を読めます。新しい回を作るときは [README テンプレート](./docs/lesson-readme-template.md) を使います。
 
-| 回 | テーマ | 状態 |
+| 回 | テーマ | 教材 |
 |---|---|---|
-| [#01](./src/lessons/01/README.md) | Scene・Camera・Renderer | 原文・完成コードの移行待ち |
-| [#02](./src/lessons/02/README.md) | アニメーション | 原文・完成コードの移行待ち |
-| [#03](./src/lessons/03/README.md) | Timer / Delta Time | 原文・完成コードの移行待ち |
-| [#04](./src/lessons/04/README.md) | ライティングと法線ベクトル | 原文・完成コードの移行待ち |
-| [#05](./src/lessons/05/README.md) | テクスチャマッピングとUV座標 | 原文・完成コードの移行待ち |
-| [#06](./src/lessons/06/README.md) | BufferGeometryと頂点属性 | 原文・完成コードの移行待ち |
-| [#07](./src/lessons/07/README.md) | ShaderMaterialとGLSL入門 | 原文・完成コードの移行待ち |
-| [#08](./src/lessons/08/README.md) | プロシージャルパターンとGLSL関数 | 完成コード収録・原文末尾未取得 |
+| [#01](./src/lessons/01/README.md) | Scene・Camera・Renderer | 自力実装課題・配信原文未収録 |
+| [#02](./src/lessons/02/README.md) | アニメーション | 自力実装課題・配信原文未収録 |
+| [#03](./src/lessons/03/README.md) | Timer / Delta Time | 自力実装課題・配信原文未収録 |
+| [#04](./src/lessons/04/README.md) | ライティングと法線ベクトル | 自力実装課題・配信原文未収録 |
+| [#05](./src/lessons/05/README.md) | テクスチャマッピングとUV座標 | 自力実装課題・配信原文未収録 |
+| [#06](./src/lessons/06/README.md) | BufferGeometryと頂点属性 | 自力実装課題・配信原文未収録 |
+| [#07](./src/lessons/07/README.md) | ShaderMaterialとGLSL入門 | 自力実装課題・配信原文未収録 |
+| [#08](./src/lessons/08/README.md) | プロシージャルパターンとGLSL関数 | 自力実装課題・配信原文末尾は未取得 |
 
 [今後の管理ルール](./docs/weekly-workflow.md)。毎週日曜08:00（日本時間）、次回#09からこのリポジトリへ追加する。Obsidian管理は廃止。
