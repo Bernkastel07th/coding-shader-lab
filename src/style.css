@@ -58,13 +58,13 @@ a {
   font-weight: 600;
 }
 
-.lesson-list {
+.example-list {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.lesson-list a {
+.example-list a {
   display: block;
   padding: 10px 12px;
   border: 1px solid rgba(216, 225, 234, 0.12);
@@ -72,7 +72,7 @@ a {
   background: rgba(255, 255, 255, 0.03);
 }
 
-.lesson-list a.is-active {
+.example-list a.is-active {
   border-color: rgba(125, 176, 216, 0.8);
   background: rgba(125, 176, 216, 0.12);
 }

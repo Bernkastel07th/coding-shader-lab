@@ -8,7 +8,7 @@
 
 ## 実行
 
-リポジトリのルートで `pnpm install --frozen-lockfile`、`pnpm dev` を実行し、`http://localhost:5173/exercises/08/` を開く。
+リポジトリのルートで `pnpm install --frozen-lockfile`、`pnpm dev` を実行し、`http://localhost:5173/lessons/08/` を開く。
 
 ## 完成コード
 

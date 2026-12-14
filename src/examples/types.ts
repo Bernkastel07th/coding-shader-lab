@@ -1,6 +1,6 @@
 import type { IUniform } from 'three';
 
-export type ShaderLesson = {
+export type ShaderExample = {
   id: string;
   title: string;
   vertexShader: string;

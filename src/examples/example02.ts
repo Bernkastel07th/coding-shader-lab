@@ -1,10 +1,10 @@
 import mouseRippleFragmentShader from '../shaders/mouse-ripple.frag?raw';
 import mouseRippleVertexShader from '../shaders/mouse-ripple.vert?raw';
-import type { ShaderLesson } from './types';
+import type { ShaderExample } from './types';
 
-export const lesson02: ShaderLesson = {
+export const example02: ShaderExample = {
   id: 'lesson02',
-  title: 'Lesson 02: Mouse Ripple',
+  title: 'Mouse Ripple',
   vertexShader: mouseRippleVertexShader,
   fragmentShader: mouseRippleFragmentShader,
 };

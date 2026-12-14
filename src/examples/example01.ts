@@ -1,10 +1,10 @@
 import radialWaveFragmentShader from '../shaders/radial-wave.frag?raw';
 import radialWaveVertexShader from '../shaders/radial-wave.vert?raw';
-import type { ShaderLesson } from './types';
+import type { ShaderExample } from './types';
 
-export const lesson01: ShaderLesson = {
+export const example01: ShaderExample = {
   id: 'lesson01',
-  title: 'Lesson 01: Radial Wave',
+  title: 'Radial Wave',
   vertexShader: radialWaveVertexShader,
   fragmentShader: radialWaveFragmentShader,
 };

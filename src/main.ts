@@ -1,8 +1,8 @@
 import './style.css';
 import { createShaderScene } from './lib/createShaderScene';
-import { lesson01 } from './lessons/lesson01';
-import { lesson02 } from './lessons/lesson02';
-import { lesson03 } from './lessons/lesson03';
+import { example01 } from './examples/example01';
+import { example02 } from './examples/example02';
+import { example03 } from './examples/example03';
 
 const appElement = document.querySelector<HTMLDivElement>('#app');
 
@@ -12,20 +12,20 @@ if (!appElement) {
 
 const app = appElement;
 
-const lessons = [lesson01, lesson02, lesson03];
-const defaultLesson = lessons[0];
+const examples = [example01, example02, example03];
+const defaultExample = examples[0];
 
-function getLessonFromHash() {
-  const lessonId = window.location.hash.replace(/^#\/?/, '');
+function getExampleFromHash() {
+  const exampleId = window.location.hash.replace(/^#\/?/, '');
 
-  return lessons.find((lesson) => lesson.id === lessonId) ?? defaultLesson;
+  return examples.find((example) => example.id === exampleId) ?? defaultExample;
 }
 
 function renderIndex() {
-  const items = lessons
-    .map((lesson) => {
-      const href = `#/${lesson.id}`;
-      return `<li><a href="${href}">${lesson.title}</a></li>`;
+  const items = examples
+    .map((example) => {
+      const href = `#/${example.id}`;
+      return `<li><a href="${href}">${example.title}</a></li>`;
     })
     .join('');
 
@@ -33,19 +33,19 @@ function renderIndex() {
     <div class="page">
       <aside class="sidebar">
         <p class="eyebrow">Shader Lab</p>
-        <h1>Lessons</h1>
-        <ul class="lesson-list">${items}</ul>
+        <h1>Examples</h1>
+        <ul class="example-list">${items}</ul>
       </aside>
       <main class="viewer"></main>
     </div>
   `;
 }
 
-function updateActiveLink(activeLessonId: string) {
-  const links = app.querySelectorAll<HTMLAnchorElement>('.lesson-list a');
+function updateActiveLink(activeExampleId: string) {
+  const links = app.querySelectorAll<HTMLAnchorElement>('.example-list a');
 
   for (const link of links) {
-    const isActive = link.getAttribute('href') === `#/${activeLessonId}`;
+    const isActive = link.getAttribute('href') === `#/${activeExampleId}`;
     link.classList.toggle('is-active', isActive);
   }
 }
@@ -60,20 +60,20 @@ if (!viewerElement) {
 
 const viewer = viewerElement;
 
-let disposeScene = createShaderScene(viewer, getLessonFromHash());
+let disposeScene = createShaderScene(viewer, getExampleFromHash());
 
-function renderLesson() {
-  const lesson = getLessonFromHash();
+function renderExample() {
+  const example = getExampleFromHash();
 
-  updateActiveLink(lesson.id);
+  updateActiveLink(example.id);
   disposeScene();
-  disposeScene = createShaderScene(viewer, lesson);
+  disposeScene = createShaderScene(viewer, example);
 }
 
-window.addEventListener('hashchange', renderLesson);
+window.addEventListener('hashchange', renderExample);
 
 if (!window.location.hash) {
-  window.location.hash = `/${defaultLesson.id}`;
+  window.location.hash = `/${defaultExample.id}`;
 } else {
-  renderLesson();
+  renderExample();
 }
