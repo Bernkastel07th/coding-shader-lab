@@ -1,100 +1,46 @@
 # coding-shader-lab
 
-Three.js + Vite + TypeScript で GLSL / WebGL / Three.js を学ぶための小さな shader 実験環境です。
-
-## 目的
-
-- fragment shader と vertex shader の挙動を小さく試す
-- Three.js から shader を差し替えて表示する流れを学ぶ
-- サンプルごとに 1 テーマずつ試す
-
-過度な抽象化は避け、shader を読み書きしやすい構成を優先しています。
+Three.js・WebGL・GLSL のテーマを、1回ずつ自力で実装して学ぶリポジトリです。各回の README に、作るもの、段階ごとの到達目標、動作確認、詰まったときのヒントを記載しています。
 
 ## セットアップ
 
+Node.js 20.19 以降の 20.x、または 22.12 以降と pnpm を用意し、リポジトリのルートで実行します。
+
 ```bash
-pnpm install
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-本番ビルド確認:
+Vite が表示する Local URL（通常は `http://localhost:5173/`）をブラウザで開きます。
 
-```bash
-pnpm build
-pnpm preview
-```
+- **Lessons** では、左のサイドバーから回を選ぶと、右側にその回の README が表示されます。自作シェーダーを登録した回には「シェーダー」の子リンクが表示されます。
+- **Examples** では、既存の Radial Wave、Mouse Ripple、3D Box を右側の描画領域で確認できます。
 
-## 現在の構成
+## レッスンの実装手順
 
-```text
-src/
-  lib/
-    createShaderScene.ts
-  examples/
-    example01.ts
-    example02.ts
-    example03.ts
-    types.ts
-  lessons/
-  shaders/
-    box.frag
-    box.vert
-    mouse-ripple.frag
-    mouse-ripple.vert
-    radial-wave.frag
-    radial-wave.vert
-  main.ts
-  style.css
-```
+1. [週次演習ロードマップ](#週次演習ロードマップ)から回を選び、「課題」と「動作確認」を読んで完成条件を確かめます。
+2. `src/lessons/NN/` に自分の実装を作ります。`NN` は `01` や `07` のような2桁の回番号です。
+3. 下の手順で実装を開き、各回のチェック項目を確認します。詰まったときは「ヒント・つまずきやすい点」を参照します。
 
-- `src/main.ts`
-  Lessons と Examples の画面を切り替えます。
-- `src/lib/createShaderScene.ts`
-  Three.js の共通初期化をまとめています。
-- `src/examples/`
-  シェーダーサンプルの定義を置きます。
-- `src/shaders/`
-  shader 本体を置きます。
+### #01〜#06 の Three.js ページを実行する
 
-## サンプルの増やし方
+1. 対象回のフォルダに自作の `index.html` と、そのページから読み込む JavaScript または TypeScript のモジュールを作ります。
+2. `index.html` から `<script type="module" src="./practice.ts"></script>` のように、実際のファイル名でモジュールを読み込みます。Three.js のシーンや描画処理はモジュール側に実装します。
+3. 開発サーバーの `/src/lessons/NN/index.html` を開いて確認します。たとえば #01 なら `http://localhost:5173/src/lessons/01/index.html` です。
 
-1. `src/shaders/` に新しい `.vert` / `.frag` を追加する
-2. `src/examples/example04.ts` のようなサンプル定義を追加する
-3. `src/main.ts` の `examples` 配列に追加する
+Lessons の回名からは課題の解説を読み、自作ページは手順3の URL で開きます。
 
-例:
+### レッスンで自作のシェーダーをプレビューする
+
+#07・#08 では、同じアプリの描画領域で自作シェーダーを確認できます。
+
+1. `src/lessons/NN/` に自分で書いた頂点・フラグメントシェーダーを置きます。#08 には参考用ファイルがあるため、自分の作業は別名で作ります。
+2. 同じフォルダに `preview.ts` を作り、下の例のように自作ファイルを登録します。ファイル名は実際に作成したものに合わせます。
+3. サイドバーから **対象回 → シェーダー** を選ぶと、右側に自作シェーダーが表示されます。URL は `/#/lessons/NN/shader` です。シェーダーを保存すると開発サーバーで変更が反映されます。
 
 ```ts
-import exampleFragmentShader from '../shaders/example.frag?raw';
-import exampleVertexShader from '../shaders/example.vert?raw';
-import type { ShaderExample } from './types';
-
-export const example04: ShaderExample = {
-  id: 'example04',
-  title: 'Example',
-  vertexShader: exampleVertexShader,
-  fragmentShader: exampleFragmentShader,
-};
-```
-
-## 方針
-
-- サンプルごとに責務を小さく分ける
-- まずは fragment shader 中心で学ぶ
-- 共通化は必要になってから最小限だけ行う
-
-## Docs
-
-- [GLSL Basics](./docs/glsl-basics.md)
-  `.vert` と `.frag` の役割を初心者向けにまとめたメモ
-
-## レッスンで自作のシェーダーをプレビューする
-
-対象の `src/lessons/NN/` に自分で書いた頂点・フラグメントシェーダーを置き、同じフォルダの `preview.ts` で登録します。`preview.ts` のファイル名とデフォルトエクスポートで、その回のプレビューが有効になります。
-
-```ts
-import vertexShader from './vertex.vert?raw';
-import fragmentShader from './fragment.frag?raw';
+import vertexShader from './practice.vert?raw';
+import fragmentShader from './practice.frag?raw';
 import type { ShaderSceneOptions } from '../../lib/shaderSceneOptions';
 
 export default {
@@ -103,23 +49,56 @@ export default {
 } satisfies ShaderSceneOptions;
 ```
 
-開発サーバーの Lessons サイドバーで、登録した回の下にある「シェーダー」を選ぶと、右側に描画されます。回名を選ぶと解説に戻ります。シェーダーを保存すると `/#/lessons/NN/shader` の表示に変更が反映されます。
+| uniform | 値 |
+|---|---|
+| `uTime` | 描画時刻（秒） |
+| `uResolution` | 表示領域の幅と高さ（CSS ピクセル） |
+| `uMouse` | 表示領域左下を原点とするポインター座標（CSS ピクセル） |
 
-シェーダー側で宣言すると `uTime`（秒）、`uResolution`（表示領域のCSSピクセル）、`uMouse`（表示領域左下からのCSSピクセル座標）を参照できます。追加の uniform は `preview.ts` の `uniforms` に `{ value: 初期値 }` 形式で指定します。
+必要な uniform を GLSL 側で宣言します。独自の uniform は `preview.ts` の `uniforms` に `{ value: 初期値 }` の形で追加します。
+
+## 本番ビルドの確認
+
+```bash
+pnpm build
+pnpm preview
+```
+
+現行のビルド対象は Lessons・Examples を含むアプリと、#08 に収録済みの参考デモです。#01〜#06 の自作ページは開発サーバーで確認します。
+
+## 現在の構成
+
+```text
+src/
+  lessons/
+    NN/README.md         # 各回の自力実装課題
+    catalog.ts           # 課題と任意の preview.ts の読み込み
+  examples/              # Examples の3件の定義
+  shaders/               # Examples のシェーダー
+  lib/                   # 共通の描画処理と設定型
+  main.ts                # サイドバー、画面切り替え、ハッシュURL
+  style.css
+docs/
+  lesson-readme-template.md
+  weekly-workflow.md
+  glsl-basics.md
+```
+
+Examples を追加するときは、`src/shaders/` に `.vert` と `.frag` を置き、`src/examples/` に `ShaderExample` 型の定義を追加し、`src/main.ts` の `examples` 配列に登録します。
 
 ## 週次演習ロードマップ
 
-アプリの Lessons から各テーマの自力実装課題を読めます。新しい回を作るときは [README テンプレート](./docs/lesson-readme-template.md) を使います。
+新しい回を作るときは [README テンプレート](./docs/lesson-readme-template.md) を使います。
 
-| 回 | テーマ | 教材 |
+| 回 | テーマ | 確認方法 |
 |---|---|---|
-| [#01](./src/lessons/01/README.md) | Scene・Camera・Renderer | 自力実装課題・配信原文未収録 |
-| [#02](./src/lessons/02/README.md) | アニメーション | 自力実装課題・配信原文未収録 |
-| [#03](./src/lessons/03/README.md) | Timer / Delta Time | 自力実装課題・配信原文未収録 |
-| [#04](./src/lessons/04/README.md) | ライティングと法線ベクトル | 自力実装課題・配信原文未収録 |
-| [#05](./src/lessons/05/README.md) | テクスチャマッピングとUV座標 | 自力実装課題・配信原文未収録 |
-| [#06](./src/lessons/06/README.md) | BufferGeometryと頂点属性 | 自力実装課題・配信原文未収録 |
-| [#07](./src/lessons/07/README.md) | ShaderMaterialとGLSL入門 | 自力実装課題・配信原文未収録 |
-| [#08](./src/lessons/08/README.md) | プロシージャルパターンとGLSL関数 | 自力実装課題・配信原文末尾は未取得 |
+| [#01](./src/lessons/01/README.md) | Scene・Camera・Renderer | 自作の Three.js ページ |
+| [#02](./src/lessons/02/README.md) | アニメーション | 自作の Three.js ページ |
+| [#03](./src/lessons/03/README.md) | Timer / Delta Time | 自作の Three.js ページ |
+| [#04](./src/lessons/04/README.md) | ライティングと法線ベクトル | 自作の Three.js ページ |
+| [#05](./src/lessons/05/README.md) | テクスチャマッピングとUV座標 | 自作の Three.js ページ |
+| [#06](./src/lessons/06/README.md) | BufferGeometryと頂点属性 | 自作の Three.js ページ |
+| [#07](./src/lessons/07/README.md) | ShaderMaterialとGLSL入門 | Lessons のシェーダープレビュー |
+| [#08](./src/lessons/08/README.md) | プロシージャルパターンとGLSL関数 | Lessons のシェーダープレビュー |
 
-[今後の管理ルール](./docs/weekly-workflow.md)。毎週日曜08:00（日本時間）、次回#09からこのリポジトリへ追加する。Obsidian管理は廃止。
+配信原文の収録状況と次回の追加方法は [週次演習の管理ルール](./docs/weekly-workflow.md)、頂点・フラグメントシェーダーの基本は [GLSL Basics](./docs/glsl-basics.md) を参照してください。
