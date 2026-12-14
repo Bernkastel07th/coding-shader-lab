@@ -34,7 +34,7 @@ a {
 .page {
   min-height: 100svh;
   display: grid;
-  grid-template-columns: 260px 1fr;
+  grid-template-columns: 260px minmax(0, 1fr);
 }
 
 .sidebar {
@@ -52,18 +52,31 @@ a {
   color: #7db0d8;
 }
 
-.example-list {
+.example-list,
+.lesson-tree,
+.lesson-tree ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.example-list a {
+.example-list a,
+.lesson-tree a {
   display: block;
   padding: 10px 12px;
   border: 1px solid rgba(216, 225, 234, 0.12);
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.03);
+}
+
+.lesson-tree li + li {
+  margin-top: 6px;
+}
+
+.lesson-tree ul {
+  margin: 6px 0 8px 16px;
+  padding-left: 10px;
+  border-left: 1px solid rgba(216, 225, 234, 0.18);
 }
 
 .viewer {
@@ -105,12 +118,13 @@ a {
 }
 
 .section-nav [aria-current],
-.example-list [aria-current] {
+.example-list [aria-current],
+.lesson-tree [aria-current] {
   border-color: #7db0d8;
   background: rgba(125, 176, 216, 0.12);
 }
 
-.viewer:has(.lesson-list, .lesson-content) {
+.viewer:has(.lesson-list, .lesson-content, .lesson-preview-canvas) {
   padding: clamp(24px, 5vw, 64px);
 }
 
@@ -139,22 +153,30 @@ a {
 
 .lesson-list a:hover,
 .section-nav a:hover,
-.example-list a:hover {
+.example-list a:hover,
+.lesson-tree a:hover {
   background: rgba(125, 176, 216, 0.16);
 }
 
-.lesson-content a,
-.back-link {
+.lesson-content a {
   color: #9bcbed;
   text-decoration: underline;
-}
-
-.back-link {
-  display: inline-block;
-  margin-bottom: 24px;
 }
 
 .demo-link {
   display: inline-block;
   margin-bottom: 12px;
+}
+
+.lesson-preview-canvas {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.lesson-preview-canvas canvas {
+  position: absolute;
+  inset: 0;
 }

@@ -88,6 +88,25 @@ export const example04: ShaderExample = {
 - [GLSL Basics](./docs/glsl-basics.md)
   `.vert` と `.frag` の役割を初心者向けにまとめたメモ
 
+## レッスンで自作のシェーダーをプレビューする
+
+対象の `src/lessons/NN/` に自分で書いた頂点・フラグメントシェーダーを置き、同じフォルダの `preview.ts` で登録します。`preview.ts` のファイル名とデフォルトエクスポートで、その回のプレビューが有効になります。
+
+```ts
+import vertexShader from './vertex.vert?raw';
+import fragmentShader from './fragment.frag?raw';
+import type { ShaderSceneOptions } from '../../lib/shaderSceneOptions';
+
+export default {
+  vertexShader,
+  fragmentShader,
+} satisfies ShaderSceneOptions;
+```
+
+開発サーバーの Lessons サイドバーで、登録した回の下にある「シェーダー」を選ぶと、右側に描画されます。回名を選ぶと解説に戻ります。シェーダーを保存すると `/#/lessons/NN/shader` の表示に変更が反映されます。
+
+シェーダー側で宣言すると `uTime`（秒）、`uResolution`（表示領域のCSSピクセル）、`uMouse`（表示領域左下からのCSSピクセル座標）を参照できます。追加の uniform は `preview.ts` の `uniforms` に `{ value: 初期値 }` 形式で指定します。
+
 ## 週次演習ロードマップ
 
 アプリの Lessons から週次レッスンを読めます。教材は `src/lessons/` に回ごとに収録しています。

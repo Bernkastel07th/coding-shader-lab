@@ -1,14 +1,6 @@
-import type { IUniform } from 'three';
+import type { ShaderSceneOptions } from '../lib/shaderSceneOptions';
 
-export type ShaderExample = {
+export type ShaderExample = ShaderSceneOptions & {
   id: string;
   title: string;
-  vertexShader: string;
-  fragmentShader: string;
-  uniforms?: Record<string, IUniform>;
-  scene?: {
-    geometry?: 'plane' | 'box';
-    camera?: 'orthographic' | 'perspective';
-    rotate?: boolean;
-  };
 };

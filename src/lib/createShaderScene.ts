@@ -1,13 +1,13 @@
 import * as THREE from 'three';
-import type { ShaderExample } from '../examples/types';
+import type { ShaderSceneOptions } from './shaderSceneOptions';
 
-export function createShaderScene(container: HTMLElement, example: ShaderExample) {
+export function createShaderScene(container: HTMLElement, options: ShaderSceneOptions) {
   const scene = new THREE.Scene();
   const sceneConfig = {
     geometry: 'plane',
     camera: 'orthographic',
     rotate: false,
-    ...example.scene,
+    ...options.scene,
   };
 
   const camera =
@@ -27,7 +27,7 @@ export function createShaderScene(container: HTMLElement, example: ShaderExample
     uTime: { value: 0 },
     uResolution: { value: new THREE.Vector2() },
     uMouse: { value: new THREE.Vector2() },
-    ...example.uniforms,
+    ...options.uniforms,
   };
 
   const geometry =
@@ -36,8 +36,8 @@ export function createShaderScene(container: HTMLElement, example: ShaderExample
       : new THREE.PlaneGeometry(2, 2);
 
   const material = new THREE.ShaderMaterial({
-    vertexShader: example.vertexShader,
-    fragmentShader: example.fragmentShader,
+    vertexShader: options.vertexShader,
+    fragmentShader: options.fragmentShader,
     uniforms,
   });
 

@@ -5,18 +5,93 @@ import { example02 } from './examples/example02';
 import { example03 } from './examples/example03';
 import { lessons, renderLesson } from './lessons/catalog';
 
-const appElement = document.querySelector<HTMLDivElement>('#app');
+const app = document.querySelector<HTMLDivElement>('#app');
 
-if (!appElement) {
+if (!app) {
   throw new Error('#app not found');
 }
 
-const app = appElement;
+app.innerHTML = `
+  <div class="page">
+    <aside class="sidebar">
+      <p class="eyebrow">Shader Lab</p>
+      <nav class="section-nav" aria-label="Sections">
+        <a href="#/lessons">Lessons</a>
+        <a href="#/examples">Examples</a>
+      </nav>
+      <nav class="lesson-nav" aria-label="レッスン" lang="ja"></nav>
+      <nav class="example-nav" aria-label="Examples"></nav>
+    </aside>
+    <main class="viewer"></main>
+  </div>
+`;
+
+const sectionNav = app.querySelector<HTMLElement>('.section-nav');
+const lessonNav = app.querySelector<HTMLElement>('.lesson-nav');
+const exampleNav = app.querySelector<HTMLElement>('.example-nav');
+const viewer = app.querySelector<HTMLElement>('.viewer');
+
+if (!sectionNav || !lessonNav || !exampleNav || !viewer) {
+  throw new Error('Page layout not found');
+}
+
 const examples = [example01, example02, example03];
+
+function createLink(href: string, title: string) {
+  const link = document.createElement('a');
+  link.href = href;
+  link.textContent = title;
+  return link;
+}
+
+function createLessonList(showShaders: boolean) {
+  const list = document.createElement('ol');
+  list.className = showShaders ? 'lesson-tree' : 'lesson-list';
+  list.lang = 'ja';
+
+  for (const lesson of lessons) {
+    const row = document.createElement('li');
+    const href = `#/lessons/${lesson.id}`;
+    row.append(createLink(href, lesson.title));
+
+    if (showShaders && lesson.preview) {
+      const children = document.createElement('ul');
+      const child = document.createElement('li');
+      child.append(createLink(`${href}/shader`, 'シェーダー'));
+      children.append(child);
+      row.append(children);
+    }
+
+    list.append(row);
+  }
+
+  return list;
+}
+
+function createExampleList() {
+  const list = document.createElement('ul');
+  list.className = 'example-list';
+
+  for (const example of examples) {
+    const row = document.createElement('li');
+    row.append(createLink(`#/examples/${example.id}`, example.title));
+    list.append(row);
+  }
+
+  return list;
+}
+
+function setCurrentLink(navigation: HTMLElement, href: string, current: 'true' | 'page') {
+  navigation.querySelector('[aria-current]')?.removeAttribute('aria-current');
+  navigation.querySelector<HTMLAnchorElement>(`a[href="${href}"]`)?.setAttribute('aria-current', current);
+}
+
+lessonNav.append(createLessonList(true));
+exampleNav.append(createExampleList());
 
 let disposeScene: (() => void) | undefined;
 
-function renderPage() {
+const renderPage = () => {
   disposeScene?.();
   disposeScene = undefined;
 
@@ -24,85 +99,46 @@ function renderPage() {
   const legacyExample = path.match(/^lesson(0[1-3])$/);
   const exampleId = legacyExample ? `example${legacyExample[1]}` : path.match(/^examples\/([^/]+)$/)?.[1];
   const isExamplesPage = path === 'examples' || path.startsWith('examples/') || Boolean(legacyExample);
-  const section = isExamplesPage ? 'Examples' : 'Lessons';
 
-  app.innerHTML = `
-    <div class="page">
-      <aside class="sidebar">
-        <p class="eyebrow">Shader Lab</p>
-        <nav class="section-nav" aria-label="Sections">
-          <a href="#/lessons"${isExamplesPage ? '' : ' aria-current="true"'}>Lessons</a>
-          <a href="#/examples"${isExamplesPage ? ' aria-current="true"' : ''}>Examples</a>
-        </nav>
-      </aside>
-      <main class="viewer"></main>
-    </div>
-  `;
-
-  const sidebar = app.querySelector<HTMLElement>('.sidebar');
-  const viewer = app.querySelector<HTMLElement>('.viewer');
-
-  if (!sidebar || !viewer) {
-    throw new Error('Page layout not found');
-  }
-
-  document.title = `${section} | coding-shader-lab`;
+  lessonNav.hidden = isExamplesPage;
+  exampleNav.hidden = !isExamplesPage;
+  setCurrentLink(sectionNav, isExamplesPage ? '#/examples' : '#/lessons', 'true');
+  document.title = `${isExamplesPage ? 'Examples' : 'Lessons'} | coding-shader-lab`;
 
   if (isExamplesPage) {
     const example = examples.find((item) => item.id === exampleId) ?? examples[0];
-    const exampleNav = document.createElement('nav');
-    exampleNav.setAttribute('aria-label', 'Examples');
-    const list = document.createElement('ul');
-    list.className = 'example-list';
-
-    for (const item of examples) {
-      const row = document.createElement('li');
-      const link = document.createElement('a');
-      link.href = `#/examples/${item.id}`;
-      link.textContent = item.title;
-      if (item === example) {
-        link.setAttribute('aria-current', 'page');
-      }
-      row.append(link);
-      list.append(row);
-    }
-
-    exampleNav.append(list);
-    sidebar.append(exampleNav);
+    setCurrentLink(exampleNav, `#/examples/${example.id}`, 'page');
     disposeScene = createShaderScene(viewer, example);
     return;
   }
 
-  const lessonId = path.match(/^lessons\/([0-9]+)$/)?.[1];
-  const lesson = lessons.find((item) => item.id === lessonId);
+  const lessonPath = path.match(/^lessons\/([0-9]+)(\/shader)?$/);
+  const lesson = lessons.find((item) => item.id === lessonPath?.[1]);
 
   if (lesson) {
-    const backLink = document.createElement('a');
-    backLink.className = 'back-link';
-    backLink.href = '#/lessons';
-    backLink.textContent = 'Lessons 一覧へ';
+    const href = `#/lessons/${lesson.id}`;
+    if (lessonPath?.[2] && lesson.preview) {
+      setCurrentLink(lessonNav, `${href}/shader`, 'page');
+      const heading = document.createElement('h1');
+      heading.textContent = lesson.title;
+      heading.lang = 'ja';
+      const canvasContainer = document.createElement('div');
+      canvasContainer.className = 'lesson-preview-canvas';
+      viewer.replaceChildren(heading, canvasContainer);
+      disposeScene = createShaderScene(canvasContainer, lesson.preview);
+      return;
+    }
+
+    setCurrentLink(lessonNav, href, 'page');
     renderLesson(lesson, viewer);
-    viewer.prepend(backLink);
     return;
   }
 
+  lessonNav.querySelector('[aria-current]')?.removeAttribute('aria-current');
   const heading = document.createElement('h1');
   heading.textContent = 'Lessons';
-  const list = document.createElement('ol');
-  list.className = 'lesson-list';
-  list.lang = 'ja';
-
-  for (const item of lessons) {
-    const row = document.createElement('li');
-    const link = document.createElement('a');
-    link.href = `#/lessons/${item.id}`;
-    link.textContent = item.title;
-    row.append(link);
-    list.append(row);
-  }
-
-  viewer.append(heading, list);
-}
+  viewer.replaceChildren(heading, createLessonList(false));
+};
 
 window.addEventListener('hashchange', renderPage);
 renderPage();

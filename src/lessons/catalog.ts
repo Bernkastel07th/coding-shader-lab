@@ -1,4 +1,5 @@
 import MarkdownIt from 'markdown-it';
+import type { ShaderSceneOptions } from '../lib/shaderSceneOptions';
 
 const markdown = new MarkdownIt({ html: false });
 const documents = import.meta.glob<string>('./*/README.md', {
@@ -12,6 +13,11 @@ const sourceUrls = import.meta.glob<string>(['./*/*.js', './*/*.glsl'], {
   query: '?url&no-inline',
 });
 
+const previews = import.meta.glob<ShaderSceneOptions>('./*/preview.ts', {
+  eager: true,
+  import: 'default',
+});
+
 export const lessons = Object.keys(documents).sort().map((path) => {
   const [, id] = path.split('/');
   const [heading] = documents[path].split('\n', 1);
@@ -20,6 +26,7 @@ export const lessons = Object.keys(documents).sort().map((path) => {
     title: heading.replace(/^#\s+/, ''),
     hasDemo: id === '08',
     document: documents[path],
+    preview: previews[`./${id}/preview.ts`],
   };
 });
 
