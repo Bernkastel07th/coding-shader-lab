@@ -3,7 +3,7 @@ import boxVertexShader from '../shaders/box.vert?raw';
 import type { ShaderExample } from './types';
 
 export const example03: ShaderExample = {
-  id: 'lesson03',
+  id: 'example03',
   title: '3D Box',
   vertexShader: boxVertexShader,
   fragmentShader: boxFragmentShader,

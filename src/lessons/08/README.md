@@ -8,7 +8,7 @@
 
 ## 実行
 
-リポジトリのルートで `pnpm install --frozen-lockfile`、`pnpm dev` を実行し、`http://localhost:5173/lessons/08/` を開く。
+リポジトリのルートで `pnpm install --frozen-lockfile`、`pnpm dev` を実行し、アプリの Lessons から #08 を開いて「完成デモを開く」を選ぶ。
 
 ## 完成コード
 

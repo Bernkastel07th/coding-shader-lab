@@ -3,6 +3,7 @@ import { createShaderScene } from './lib/createShaderScene';
 import { example01 } from './examples/example01';
 import { example02 } from './examples/example02';
 import { example03 } from './examples/example03';
+import { lessons, renderLesson } from './lessons/catalog';
 
 const appElement = document.querySelector<HTMLDivElement>('#app');
 
@@ -11,69 +12,97 @@ if (!appElement) {
 }
 
 const app = appElement;
-
 const examples = [example01, example02, example03];
-const defaultExample = examples[0];
 
-function getExampleFromHash() {
-  const exampleId = window.location.hash.replace(/^#\/?/, '');
+let disposeScene: (() => void) | undefined;
 
-  return examples.find((example) => example.id === exampleId) ?? defaultExample;
-}
+function renderPage() {
+  disposeScene?.();
+  disposeScene = undefined;
 
-function renderIndex() {
-  const items = examples
-    .map((example) => {
-      const href = `#/${example.id}`;
-      return `<li><a href="${href}">${example.title}</a></li>`;
-    })
-    .join('');
+  const path = window.location.hash.replace(/^#\/?/, '');
+  const legacyExample = path.match(/^lesson(0[1-3])$/);
+  const exampleId = legacyExample ? `example${legacyExample[1]}` : path.match(/^examples\/([^/]+)$/)?.[1];
+  const isExamplesPage = path === 'examples' || path.startsWith('examples/') || Boolean(legacyExample);
+  const section = isExamplesPage ? 'Examples' : 'Lessons';
 
   app.innerHTML = `
     <div class="page">
       <aside class="sidebar">
         <p class="eyebrow">Shader Lab</p>
-        <h1>Examples</h1>
-        <ul class="example-list">${items}</ul>
+        <nav class="section-nav" aria-label="Sections">
+          <a href="#/lessons"${isExamplesPage ? '' : ' aria-current="true"'}>Lessons</a>
+          <a href="#/examples"${isExamplesPage ? ' aria-current="true"' : ''}>Examples</a>
+        </nav>
       </aside>
       <main class="viewer"></main>
     </div>
   `;
-}
 
-function updateActiveLink(activeExampleId: string) {
-  const links = app.querySelectorAll<HTMLAnchorElement>('.example-list a');
+  const sidebar = app.querySelector<HTMLElement>('.sidebar');
+  const viewer = app.querySelector<HTMLElement>('.viewer');
 
-  for (const link of links) {
-    const isActive = link.getAttribute('href') === `#/${activeExampleId}`;
-    link.classList.toggle('is-active', isActive);
+  if (!sidebar || !viewer) {
+    throw new Error('Page layout not found');
   }
+
+  document.title = `${section} | coding-shader-lab`;
+
+  if (isExamplesPage) {
+    const example = examples.find((item) => item.id === exampleId) ?? examples[0];
+    const exampleNav = document.createElement('nav');
+    exampleNav.setAttribute('aria-label', 'Examples');
+    const list = document.createElement('ul');
+    list.className = 'example-list';
+
+    for (const item of examples) {
+      const row = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = `#/examples/${item.id}`;
+      link.textContent = item.title;
+      if (item === example) {
+        link.setAttribute('aria-current', 'page');
+      }
+      row.append(link);
+      list.append(row);
+    }
+
+    exampleNav.append(list);
+    sidebar.append(exampleNav);
+    disposeScene = createShaderScene(viewer, example);
+    return;
+  }
+
+  const lessonId = path.match(/^lessons\/([0-9]+)$/)?.[1];
+  const lesson = lessons.find((item) => item.id === lessonId);
+
+  if (lesson) {
+    const backLink = document.createElement('a');
+    backLink.className = 'back-link';
+    backLink.href = '#/lessons';
+    backLink.textContent = 'Lessons 一覧へ';
+    renderLesson(lesson, viewer);
+    viewer.prepend(backLink);
+    return;
+  }
+
+  const heading = document.createElement('h1');
+  heading.textContent = 'Lessons';
+  const list = document.createElement('ol');
+  list.className = 'lesson-list';
+  list.lang = 'ja';
+
+  for (const item of lessons) {
+    const row = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = `#/lessons/${item.id}`;
+    link.textContent = item.title;
+    row.append(link);
+    list.append(row);
+  }
+
+  viewer.append(heading, list);
 }
 
-renderIndex();
-
-const viewerElement = app.querySelector<HTMLElement>('.viewer');
-
-if (!viewerElement) {
-  throw new Error('.viewer not found');
-}
-
-const viewer = viewerElement;
-
-let disposeScene = createShaderScene(viewer, getExampleFromHash());
-
-function renderExample() {
-  const example = getExampleFromHash();
-
-  updateActiveLink(example.id);
-  disposeScene();
-  disposeScene = createShaderScene(viewer, example);
-}
-
-window.addEventListener('hashchange', renderExample);
-
-if (!window.location.hash) {
-  window.location.hash = `/${defaultExample.id}`;
-} else {
-  renderExample();
-}
+window.addEventListener('hashchange', renderPage);
+renderPage();
