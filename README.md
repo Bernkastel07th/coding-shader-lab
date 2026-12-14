@@ -32,8 +32,14 @@ src/
     createShaderScene.ts
   lessons/
     lesson01.ts
+    lesson02.ts
+    lesson03.ts
     types.ts
   shaders/
+    box.frag
+    box.vert
+    mouse-ripple.frag
+    mouse-ripple.vert
     radial-wave.frag
     radial-wave.vert
   main.ts

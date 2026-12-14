@@ -3,15 +3,21 @@ import type { ShaderLesson } from '../lessons/types';
 
 export function createShaderScene(container: HTMLElement, lesson: ShaderLesson) {
   const scene = new THREE.Scene();
+  const sceneConfig = {
+    geometry: 'plane',
+    camera: 'orthographic',
+    rotate: false,
+    ...lesson.scene,
+  };
 
-  const camera = new THREE.OrthographicCamera(
-    -1,
-    1,
-    1,
-    -1,
-    0,
-    1,
-  );
+  const camera =
+    sceneConfig.camera === 'perspective'
+      ? new THREE.PerspectiveCamera(45, 1, 0.1, 100)
+      : new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+  if (camera instanceof THREE.PerspectiveCamera) {
+    camera.position.z = 3;
+  }
 
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -24,7 +30,11 @@ export function createShaderScene(container: HTMLElement, lesson: ShaderLesson) 
     ...lesson.uniforms,
   };
 
-  const geometry = new THREE.PlaneGeometry(2, 2);
+  const geometry =
+    sceneConfig.geometry === 'box'
+      ? new THREE.BoxGeometry(1.25, 1.25, 1.25)
+      : new THREE.PlaneGeometry(2, 2);
+
   const material = new THREE.ShaderMaterial({
     vertexShader: lesson.vertexShader,
     fragmentShader: lesson.fragmentShader,
@@ -40,6 +50,11 @@ export function createShaderScene(container: HTMLElement, lesson: ShaderLesson) 
 
     renderer.setSize(width, height, false);
     uniforms.uResolution.value.set(width, height);
+
+    if (camera instanceof THREE.PerspectiveCamera) {
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+    }
   }
 
   function onPointerMove(event: PointerEvent) {
@@ -54,6 +69,12 @@ export function createShaderScene(container: HTMLElement, lesson: ShaderLesson) 
 
   function animate(time: number) {
     uniforms.uTime.value = time * 0.001;
+
+    if (sceneConfig.rotate) {
+      mesh.rotation.x = time * 0.0004;
+      mesh.rotation.y = time * 0.0007;
+    }
+
     renderer.render(scene, camera);
     frameId = window.requestAnimationFrame(animate);
   }

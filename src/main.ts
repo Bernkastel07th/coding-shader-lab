@@ -2,6 +2,7 @@ import './style.css';
 import { createShaderScene } from './lib/createShaderScene';
 import { lesson01 } from './lessons/lesson01';
 import { lesson02 } from './lessons/lesson02';
+import { lesson03 } from './lessons/lesson03';
 
 const appElement = document.querySelector<HTMLDivElement>('#app');
 
@@ -11,7 +12,7 @@ if (!appElement) {
 
 const app = appElement;
 
-const lessons = [lesson01, lesson02];
+const lessons = [lesson01, lesson02, lesson03];
 const defaultLesson = lessons[0];
 
 function getLessonFromHash() {
