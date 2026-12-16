@@ -59,11 +59,11 @@ void main() {
 
 ## 今の lesson に当てはめると
 
-- [radial-wave.vert](/home/bernkastel08th/wsl/coding-shader-lab/src/shaders/radial-wave.vert:1)
+- [radial-wave.vert](../src/examples/shaders/radial-wave.vert)
   ほぼ最小の vertex shader
-- [radial-wave.frag](/home/bernkastel08th/wsl/coding-shader-lab/src/shaders/radial-wave.frag:1)
+- [radial-wave.frag](../src/examples/shaders/radial-wave.frag)
   中心固定の波
-- [mouse-ripple.frag](/home/bernkastel08th/wsl/coding-shader-lab/src/shaders/mouse-ripple.frag:1)
+- [mouse-ripple.frag](../src/examples/shaders/mouse-ripple.frag)
   マウス位置を中心にした波紋
 
 ## 学習の順番

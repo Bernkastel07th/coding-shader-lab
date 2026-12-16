@@ -71,7 +71,7 @@ src/
     NN/                  # README、頂点・フラグメントシェーダー、登録設定
     catalog.ts           # 課題と任意の preview.ts の読み込み
   examples/              # Examples の3件の定義
-  shaders/               # Examples のシェーダー
+    shaders/             # Examples のシェーダー
   lib/                   # 共通の描画処理と設定型
   main.ts                # サイドバー、画面切り替え、ハッシュURL
   style.css
@@ -84,7 +84,7 @@ docs/
   glsl-basics.md
 ```
 
-Examples を追加するときは、`src/shaders/` に `.vert` と `.frag` を置き、`src/examples/` に `ShaderExample` 型の定義を追加し、`src/main.ts` の `examples` 配列に登録します。
+Examples を追加するときは、`src/examples/shaders/` に `.vert` と `.frag` を置き、`src/examples/` に `ShaderExample` 型の定義を追加し、`src/main.ts` の `examples` 配列に登録します。
 
 ## 週次演習ロードマップ
 
