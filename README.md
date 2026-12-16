@@ -6,7 +6,7 @@ Three.js・WebGL・GLSL のテーマを、1回ずつ自力で実装して学ぶ�
 
 公開版: [Shader Lab](https://bernkastel07th.github.io/coding-shader-lab/)
 
-リポジトリは Private のまま、ビルドされた Lessons・Examples・Solutions のサイトのみ一般公開します。ブラウザでは公開済みの課題・コード・描画結果を閲覧でき、実装作業は引き続きローカルで行います。
+リポジトリと、ビルドされた Lessons・Examples・Solutions のサイトを一般公開します。ブラウザでは公開済みの課題・コード・描画結果を閲覧でき、実装作業は引き続きローカルで行います。
 
 初回のみ GitHub の **Settings → Pages → Build and deployment → Source** で **GitHub Actions** を選択してください。`.github/workflows/deploy-pages.yml` が `main` の更新時に pnpm のロックファイルを用いてビルドし、`dist/` のみをデプロイします。手動実行は Actions の **Deploy Shader Lab to GitHub Pages** から行えます。Vite の公開パスは Pages の設定に合わせて自動設定され、ローカルの起動方法は変わりません。
 
