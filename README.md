@@ -4,7 +4,7 @@ Three.js・WebGL・GLSL のテーマを、1回ずつ自力で実装して学ぶ�
 
 ## セットアップ
 
-Node.js 20.19 以降の 20.x、または 22.12 以降と pnpm を用意し、リポジトリのルートで実行します。
+Node.js 20.19 以降の 20.x、または 22.12 以降と pnpm 10.33.2 を用意し、リポジトリのルートで実行します。
 
 ```bash
 pnpm install --frozen-lockfile
