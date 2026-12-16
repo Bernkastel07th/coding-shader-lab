@@ -10,7 +10,7 @@ UV と時間から、円が繰り返し拡縮するパターンを自分で実�
 
 ## 準備
 
-平面の UV、`uTime`、`uResolution` を利用できる。編集するのはこの回の `vertex.vert` と `fragment.frag`。2026-12-13 配信のテーマに沿った自力実装課題。
+平面の UV、`uTime`、`uResolution` を利用できる。編集するのはこの回の `vertex.vert` と `fragment.frag`。
 
 ## 実装の進め方
 
