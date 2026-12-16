@@ -1,5 +1,5 @@
-import boxFragmentShader from '../shaders/box.frag?raw';
-import boxVertexShader from '../shaders/box.vert?raw';
+import boxFragmentShader from './shaders/box.frag?raw';
+import boxVertexShader from './shaders/box.vert?raw';
 import type { ShaderExample } from './types';
 
 export const example03: ShaderExample = {
