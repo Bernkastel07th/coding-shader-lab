@@ -30,14 +30,13 @@ export const lessons = Object.keys(documents).sort().map((path) => {
   return {
     id,
     title,
-    hasDemo: id === '08',
     document: documents[path],
     preview,
     previewLabel: preview?.label ?? title.replace(/^週次演習 #[0-9]{2}[：:]\s*/, ''),
   };
 });
 
-export function renderLesson(lesson: (typeof lessons)[number], container: HTMLElement) {
+export function renderLesson(lesson: (typeof lessons)[number], container: HTMLElement, hasSolution = false) {
   const article = document.createElement('article');
   article.className = 'lesson-content';
   article.lang = 'ja';
@@ -51,12 +50,15 @@ export function renderLesson(lesson: (typeof lessons)[number], container: HTMLEl
     }
   }
 
-  if (lesson.hasDemo) {
-    const demo = document.createElement('a');
-    demo.className = 'demo-link';
-    demo.href = `${import.meta.env.BASE_URL}src/lessons/08/index.html`;
-    demo.textContent = '完成デモを開く';
-    article.querySelector('h1')?.after(demo);
+  if (hasSolution) {
+    const heading = document.createElement('h2');
+    heading.textContent = '完成コード';
+    const link = document.createElement('a');
+    link.href = `#/solutions/${lesson.id}`;
+    link.textContent = 'Solutionsで解答・解説を開く';
+    const paragraph = document.createElement('p');
+    paragraph.append(link);
+    article.append(heading, paragraph);
   }
 
   container.replaceChildren(article);
