@@ -50,3 +50,4 @@ Vite が表示する Local URL（通常は `http://localhost:5173/`）を開く�
 | [#06](./src/lessons/06/README.md) | BufferGeometryと頂点属性 | 頂点色の補間 | [Solutions #06](./src/solution/06/README.md) |
 | [#07](./src/lessons/07/README.md) | ShaderMaterialとGLSL入門 | グラデーション | [Solutions #07](./src/solution/07/README.md) |
 | [#08](./src/lessons/08/README.md) | プロシージャルパターンとGLSL関数 | 拡縮する円のパターン | [Solutions #08](./src/solution/08/README.md) |
+| [#09](./src/lessons/09/README.md) | SDFで円と矩形を描く | 円と矩形のSDF | [Solutions #09](./src/solution/09/README.md) |
