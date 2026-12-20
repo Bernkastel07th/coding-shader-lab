@@ -34,28 +34,32 @@ a {
 .page {
   min-height: 100svh;
   display: grid;
-  grid-template-columns: 260px minmax(0, 1fr);
+  grid-template-columns: 280px minmax(0, 1fr);
 }
 
 .sidebar {
+  --sidebar-accent: #82e6df;
+  --sidebar-hover: rgb(130 230 223 / 8%);
+  --sidebar-line: rgb(138 193 210 / 17%);
   position: sticky;
   top: 0;
   align-self: start;
   height: 100dvh;
   overflow-y: auto;
   overscroll-behavior-y: contain;
-  padding: 32px 20px;
-  border-right: 1px solid rgba(216, 225, 234, 0.12);
-  background: rgba(5, 11, 18, 0.82);
-  backdrop-filter: blur(12px);
+  padding: 24px 16px;
+  border-right: 1px solid var(--sidebar-line);
+  background: linear-gradient(155deg, #10212c, #080f18 22rem);
 }
 
-.eyebrow {
-  margin: 0 0 8px;
-  font-size: 12px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: #7db0d8;
+.sidebar-title {
+  margin: 0 0 16px;
+  padding-left: 10px;
+  border-left: 2px solid var(--sidebar-accent);
+  color: #f0f9fa;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
 }
 
 .example-list,
@@ -66,23 +70,56 @@ a {
   list-style: none;
 }
 
-.example-list a,
-.lesson-tree a {
-  display: block;
-  padding: 10px 12px;
-  border: 1px solid rgba(216, 225, 234, 0.12);
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.03);
+.sidebar li + li {
+  margin-top: 4px;
 }
 
-.lesson-tree li + li {
-  margin-top: 6px;
+.sidebar li a,
+.lesson-tree summary {
+  display: block;
+  padding: 9px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.lesson-tree summary {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.lesson-tree summary::-webkit-details-marker {
+  display: none;
+}
+
+.lesson-tree summary::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  color: #93b9c7;
+  rotate: -45deg;
+}
+
+.lesson-tree details[open] > summary::before {
+  rotate: 45deg;
+}
+
+.lesson-tree details:has([aria-current]) > summary,
+.lesson-tree details:has([aria-current]) > summary::before {
+  color: var(--sidebar-accent);
 }
 
 .lesson-tree ul {
-  margin: 6px 0 8px 16px;
-  padding-left: 10px;
-  border-left: 1px solid rgba(216, 225, 234, 0.18);
+  margin: 2px 0 8px 13px;
+  padding-left: 8px;
+  border-left: 1px solid var(--sidebar-line);
+  color: #b8cbd5;
 }
 
 .viewer {
@@ -107,7 +144,7 @@ a {
     height: auto;
     max-height: 50dvh;
     border-right: 0;
-    border-bottom: 1px solid rgba(216, 225, 234, 0.12);
+    border-bottom: 1px solid var(--sidebar-line);
   }
 
   .viewer {
@@ -116,22 +153,36 @@ a {
 }
 
 .section-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 0 0 24px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+  margin: 0 0 16px;
+  padding: 3px;
+  border: 1px solid var(--sidebar-line);
+  border-radius: 9px;
+  background: #080f18;
 }
 
 .section-nav a {
-  padding: 8px 10px;
-  border-radius: 8px;
+  padding: 7px 2px;
+  border-radius: 5px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
 }
 
-.section-nav [aria-current],
-.example-list [aria-current],
-.lesson-tree [aria-current] {
-  border-color: #7db0d8;
-  background: rgba(125, 176, 216, 0.12);
+.sidebar :is(a, summary):hover {
+  background: var(--sidebar-hover);
+}
+
+.sidebar a[aria-current] {
+  color: var(--sidebar-accent);
+  background: rgb(130 230 223 / 12%);
+}
+
+.sidebar :is(a, summary):focus-visible {
+  outline: 2px solid var(--sidebar-accent);
+  outline-offset: -2px;
 }
 
 .viewer:has(.lesson-list, .lesson-content, .lesson-preview-canvas) {
@@ -161,10 +212,7 @@ a {
   border-radius: 8px;
 }
 
-.lesson-list a:hover,
-.section-nav a:hover,
-.example-list a:hover,
-.lesson-tree a:hover {
+.lesson-list a:hover {
   background: rgba(125, 176, 216, 0.16);
 }
 

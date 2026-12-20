@@ -16,7 +16,7 @@ if (!app) {
 app.innerHTML = `
   <div class="page">
     <aside class="sidebar">
-      <p class="eyebrow">Shader Lab</p>
+      <p class="sidebar-title">Shader Lab</p>
       <nav class="section-nav" aria-label="Sections">
         <a href="#/lessons">Lessons</a>
         <a href="#/examples">Examples</a>
@@ -61,14 +61,25 @@ function createLessonList(
   for (const lesson of items) {
     const row = document.createElement('li');
     const href = `#/${section}/${lesson.id}`;
-    row.append(createLink(href, lesson.title));
 
     if (showShaders && lesson.preview) {
+      const branch = document.createElement('details');
+      const label = document.createElement('summary');
+      label.textContent = lesson.title.replace(/^(週次演習|模範解答)\s+/, '');
       const children = document.createElement('ul');
+      const overview = document.createElement('li');
+      const overviewLink = createLink(href, '本文');
+      overviewLink.setAttribute('aria-label', `本文：${lesson.title}`);
+      overview.append(overviewLink);
       const child = document.createElement('li');
-      child.append(createLink(`${href}/shader`, lesson.previewLabel));
-      children.append(child);
-      row.append(children);
+      const previewLink = createLink(`${href}/shader`, lesson.previewLabel);
+      previewLink.setAttribute('aria-label', `${lesson.previewLabel}：${lesson.title}`);
+      child.append(previewLink);
+      children.append(overview, child);
+      branch.append(label, children);
+      row.append(branch);
+    } else {
+      row.append(createLink(href, lesson.title));
     }
 
     list.append(row);
@@ -92,7 +103,10 @@ function createExampleList() {
 
 function setCurrentLink(navigation: HTMLElement, href: string, current: 'true' | 'page') {
   navigation.querySelector('[aria-current]')?.removeAttribute('aria-current');
-  navigation.querySelector<HTMLAnchorElement>(`a[href="${href}"]`)?.setAttribute('aria-current', current);
+  const link = navigation.querySelector(`a[href="${href}"]`);
+  link?.setAttribute('aria-current', current);
+  const branch = link?.closest('details');
+  if (branch) branch.open = true;
 }
 
 lessonNav.append(createLessonList(lessons, 'lessons', true));
