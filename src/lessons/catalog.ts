@@ -37,7 +37,7 @@ export function renderLesson(lesson: (typeof lessons)[number], container: HTMLEl
   const article = document.createElement('article');
   article.className = 'lesson-content';
   article.lang = 'ja';
-  article.innerHTML = markdown.render(lesson.document);
+  article.innerHTML = markdown.render(lesson.document.replace(/^<!-- curriculum-stage: [0-9]{2} -->\s*$/m, ''));
 
   for (const link of article.querySelectorAll('a[href^="./"]')) {
     const file = link.getAttribute('href')?.slice(2);
