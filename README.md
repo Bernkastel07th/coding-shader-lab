@@ -1,6 +1,6 @@
 # coding-shader-lab
 
-数学・WebGL・WebGPU・Three.js・GLSL・WGSL・TSLを段階的に学ぶグラフィックスラボ。
+数学・WebGL・WebGPU・Three.js・GLSL・WGSL・TSL・HTML-in-Canvasを段階的に学ぶグラフィックスラボ。
 
 **[公開デモを見る](https://bernkastel07th.github.io/coding-shader-lab/)**
 
@@ -40,7 +40,7 @@ Canvas 2D / TypeScriptの課題とGLSLの課題は異なるプレビュー方式
 
 ## 週次演習ロードマップ
 
-[全32回のカリキュラム](./docs/curriculum.md)
+[全35回のカリキュラム](./docs/curriculum.md)
 
 | 回 | テーマ | プレビュー | 解答 |
 |---|---|---|---|
