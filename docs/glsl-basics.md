@@ -18,7 +18,7 @@
 
 ## このプロジェクトでの見方
 
-今の lesson では、画面いっぱいの板に shader を貼っています。
+全画面型のGLSL lesson では、画面いっぱいの板に shader を貼っています。
 
 - `.vert`
   板の頂点位置をそのまま使い、`uv` を fragment shader に渡している
@@ -57,7 +57,7 @@ void main() {
 - 左から右で赤成分が増える
 - 下から上で緑成分が増える
 
-## 今の lesson に当てはめると
+## Examples に当てはめると
 
 - [radial-wave.vert](../src/examples/shaders/radial-wave.vert)
   ほぼ最小の vertex shader

@@ -23,7 +23,8 @@ try {
 
 try {
   const readme = readFileSync(template, 'utf8')
-    .replace('# 週次演習 #NN：テーマ名', () => `# 週次演習 #${number}：${title.trim()}`);
+    .replace('# 週次演習 #NN：テーマ名', () => `# 週次演習 #${number}：${title.trim()}`)
+    .replace('curriculum-stage: NN', `curriculum-stage: ${number}`);
   writeFileSync(new URL('README.md', destination), readme, { flag: 'wx' });
 
   for (const file of ['vertex.vert', 'fragment.frag', 'preview.ts']) {

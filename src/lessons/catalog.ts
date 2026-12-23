@@ -1,9 +1,6 @@
 import MarkdownIt from 'markdown-it';
-import type { ShaderSceneOptions } from '../lib/shaderSceneOptions';
-
-export type LessonPreview = ShaderSceneOptions & {
-  label?: string;
-};
+import type { LessonPreview } from '../lib/lessonPreview';
+export type { LessonPreview } from '../lib/lessonPreview';
 
 const markdown = new MarkdownIt({ html: false });
 const documents = import.meta.glob<string>('./*/README.md', {
@@ -11,7 +8,7 @@ const documents = import.meta.glob<string>('./*/README.md', {
   import: 'default',
   query: '?raw',
 });
-const sourceUrls = import.meta.glob<string>(['./*/*.js', './*/*.glsl'], {
+const sourceUrls = import.meta.glob<string>(['./*/*.js', './*/*.glsl', './*/*.ts', './*/*.wgsl', './*/*.vert', './*/*.frag'], {
   eager: true,
   import: 'default',
   query: '?url&no-inline',

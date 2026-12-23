@@ -185,7 +185,7 @@ a {
   outline-offset: -2px;
 }
 
-.viewer:has(.lesson-list, .lesson-content, .lesson-preview-canvas) {
+.viewer:has(.lesson-list, .lesson-content, .lesson-preview-canvas, .lesson-interactive) {
   padding: clamp(24px, 5vw, 64px);
 }
 
@@ -264,3 +264,12 @@ a {
   background: #050b12;
   border-radius: 6px;
 }
+
+
+.lesson-interactive { max-width: 52rem; }
+.lesson-interactive canvas { width: 100%; height: auto; border: 1px solid #345364; border-radius: 8px; }
+.coordinate-controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.coordinate-controls button { background: #142c3b; border: 1px solid #456679; color: #e4f3f7; border-radius: 6px; padding: 8px 14px; cursor: pointer; font: inherit; }
+.coordinate-controls button:focus-visible { outline: 2px solid #82e6df; outline-offset: 2px; }
+.coordinate-controls button:hover { background: #1d3f51; }
+.coordinate-status { font-variant-numeric: tabular-nums; }

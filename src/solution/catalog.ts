@@ -50,30 +50,24 @@ export function renderSolution(solution: (typeof solutions)[number], container: 
     actions.append(workLink);
   }
 
-  if (solution.id === '08') {
-    const original = document.createElement('a');
-    original.href = `${import.meta.env.BASE_URL}src/lessons/08/index.html`;
-    original.textContent = '旧収録デモを開く';
-    actions.append(original);
-  }
-
   article.querySelector('h1')?.after(actions);
 
   if (solution.preview) {
     const heading = document.createElement('h2');
     heading.textContent = '完成コード';
     article.append(heading);
-    for (const [name, source] of [
-      ['vertex.vert', solution.preview.vertexShader],
-      ['fragment.frag', solution.preview.fragmentShader],
-    ]) {
+    const sources = solution.preview.kind === 'interactive' ? solution.preview.sources : [
+      { name: 'vertex.vert', source: solution.preview.vertexShader, language: 'glsl' },
+      { name: 'fragment.frag', source: solution.preview.fragmentShader, language: 'glsl' },
+    ];
+    for (const { name, source, language } of sources) {
       const details = document.createElement('details');
       details.className = 'solution-code';
       const summary = document.createElement('summary');
       summary.textContent = name;
       const pre = document.createElement('pre');
       const code = document.createElement('code');
-      code.className = 'language-glsl';
+      code.className = `language-${language}`;
       code.textContent = source;
       pre.append(code);
       details.append(summary, pre);

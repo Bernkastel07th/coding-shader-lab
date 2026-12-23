@@ -5,7 +5,7 @@ import { example02 } from './examples/example02';
 import { example03 } from './examples/example03';
 import { lessons, renderLesson } from './lessons/catalog';
 import { solutions, renderSolution } from './solution/catalog';
-import type { ShaderSceneOptions } from './lib/shaderSceneOptions';
+import type { LessonPreview } from './lib/lessonPreview';
 
 const app = document.querySelector<HTMLDivElement>('#app');
 
@@ -50,7 +50,7 @@ function createLink(href: string, title: string) {
 }
 
 function createLessonList(
-  items: ReadonlyArray<{ id: string; title: string; preview?: ShaderSceneOptions; previewLabel: string }>,
+  items: ReadonlyArray<{ id: string; title: string; preview?: LessonPreview; previewLabel: string }>,
   section: 'lessons' | 'solutions',
   showShaders: boolean,
 ) {
@@ -115,14 +115,14 @@ exampleNav.append(createExampleList());
 
 let disposeScene: (() => void) | undefined;
 
-function renderShaderPreview(title: string, preview: ShaderSceneOptions, container: HTMLElement) {
+function renderLessonPreview(title: string, preview: LessonPreview, container: HTMLElement) {
   const heading = document.createElement('h1');
   heading.textContent = title;
   heading.lang = 'ja';
   const canvasContainer = document.createElement('div');
-  canvasContainer.className = 'lesson-preview-canvas';
+  canvasContainer.className = preview.kind === 'interactive' ? 'lesson-interactive' : 'lesson-preview-canvas';
   container.replaceChildren(heading, canvasContainer);
-  return createShaderScene(canvasContainer, preview);
+  return preview.kind === 'interactive' ? preview.mount(canvasContainer) : createShaderScene(canvasContainer, preview);
 }
 
 const renderPage = () => {
@@ -157,7 +157,7 @@ const renderPage = () => {
       const href = `#/solutions/${solution.id}`;
       if (solutionPath?.[2] && solution.preview) {
         setCurrentLink(solutionNav, `${href}/shader`, 'page');
-        disposeScene = renderShaderPreview(solution.title, solution.preview, viewer);
+        disposeScene = renderLessonPreview(solution.title, solution.preview, viewer);
       } else {
         setCurrentLink(solutionNav, href, 'page');
         renderSolution(solution, viewer);
@@ -185,7 +185,7 @@ const renderPage = () => {
     const href = `#/lessons/${lesson.id}`;
     if (lessonPath?.[2] && lesson.preview) {
       setCurrentLink(lessonNav, `${href}/shader`, 'page');
-      disposeScene = renderShaderPreview(lesson.title, lesson.preview, viewer);
+      disposeScene = renderLessonPreview(lesson.title, lesson.preview, viewer);
       return;
     }
 
